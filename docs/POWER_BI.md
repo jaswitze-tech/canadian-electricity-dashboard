@@ -21,3 +21,18 @@ Measures use one geography at a time, defaulting to Alberta if none or multiple 
 PBIR files were checked against Microsoft's published JSON schemas and model relationships were checked structurally. Native Desktop load, refresh, visual rendering, DAX and M evaluation remain unverified. If Desktop reports an issue, retain the error text and validate the model before using screenshots or claiming a finished Power BI dashboard. The independent HTML dashboard provides an immediately usable view of the same exported data.
 
 The source snapshot is frozen, not a live feed. Run the Python pipeline to regenerate the reporting tables. Schema validation is optional: `pip install jsonschema`, then `python tools/validate_powerbi.py` (network required for Microsoft's schemas on the first run).
+
+## Final Desktop acceptance checks
+
+After refreshing, select Alberta and October 2025–September 2026. The source-derived reference values are:
+
+| Metric | Expected unrounded value | Typical displayed value |
+| --- | ---: | ---: |
+| Generation | 85.274318 TWh | 85.3 TWh |
+| Wind + solar share | 23.5709712741% | 23.6% |
+| Generation YoY | −0.4015272565% | −0.4% |
+| Share change | +2.9866352381 percentage points | +3.0 pp |
+
+Check each slicer and visual, then select Saskatchewan and confirm 26.262779 TWh and 9.9997490745% wind/solar share for the same period. An early period without full prior-year coverage should have blank prior-year KPIs. Check that the report uses the single-geography fallback described above when nothing or multiple geographies are selected.
+
+Only after those checks pass should the verification record be updated to say Desktop-verified. Do not describe the web screenshot as a Power BI screenshot.

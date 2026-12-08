@@ -44,7 +44,7 @@ The pipeline retains these values and exports the flags to `data_quality.csv`. A
 - SQLite views for monthly metrics, year-over-year comparisons and reconciliation.
 - A public interactive dashboard with filters, explanatory findings and CSV export.
 - An editable Power BI report and semantic model with documented setup and validation limits.
-- Nine analysis tests covering missing values, duplicates, units, totals, SQL joins and reconciliation.
+- Sixteen analysis and reporting tests covering missing values, duplicates, units, totals, SQL joins, reconciliation, CSV/model compatibility, visual references, source integrity and reference KPIs.
 - GitHub Actions checks rebuilding the analysis and checking committed outputs on Python 3.10 and 3.13.
 
 The web dashboard's filters, invalid-date handling, reset and CSV export were checked in a browser. Power BI Desktop refresh and visual rendering remain the next validation step.
@@ -57,3 +57,4 @@ The web dashboard's filters, invalid-date handling, reset and CSV export were ch
 4. Evaluate a separate demand or price dataset before attempting a broader business interpretation.
 
 Developed by Jasmine Switzer with AI assistance. See the main README for source attribution and limitations.
+

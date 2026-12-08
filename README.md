@@ -8,6 +8,10 @@ An original portfolio project exploring how electricity generation and its fuel 
 
 [Open the interactive dashboard](https://jaswitze-tech.github.io/canadian-electricity-dashboard/) · [Read the case study](docs/CASE_STUDY.md) · [Power BI setup](docs/POWER_BI.md) · [Walk through the project](docs/LEARNING_GUIDE.md)
 
+![Web dashboard preview: Alberta generation, prior-year comparison and generation mix](docs/dashboard-preview.jpg)
+
+*Screenshot of the working web dashboard; Power BI Desktop rendering remains unverified.*
+
 ## Questions
 
 - How much electricity did each region generate, and how does that compare with the same months a year earlier?
@@ -43,13 +47,13 @@ The pipeline reads the bundled compressed source snapshot, validates the grain a
 
 ## Automated checks
 
-GitHub Actions rebuilds the analysis from the frozen snapshot, runs the nine integrity tests and checks that generated reporting files match the committed versions. The workflow covers Python 3.10 and 3.13 and uses read-only repository permissions. The status badge above links to the actual runs.
+GitHub Actions rebuilds the analysis from the frozen snapshot, runs 16 analysis and reporting-integration tests and checks that generated reporting files match the committed versions. The workflow covers Python 3.10 and 3.13 and uses read-only repository permissions. It also verifies the Power BI CSV inputs, model links, visual field references, source hash and reference-period KPIs. These offline checks do not execute DAX or Power Query. The status badge above links to the actual runs.
 
 ## Power BI deliverable
 
 `powerbi/Electricity.pbip` contains a report and import semantic model, date/geography dimensions, relationships, Power Query CSV imports, and DAX measures for generation, weighted wind/solar share and matched-period year-over-year change. Set the `SourceFolder` parameter before refresh; see the setup guide.
 
-**Validation status:** Python analysis tests and Microsoft PBIR JSON-schema checks pass. Power BI Desktop loading, DAX execution and refresh have not been tested in this environment. This is an editable PBIP project, not a validated PBIX release.
+**Validation status:** All 16 Python analysis/reporting tests and Microsoft PBIR JSON-schema checks pass. [See the verification record](docs/VERIFICATION.md). Power BI Desktop loading, DAX execution and refresh have not been tested in this environment. This is an editable PBIP project, not a validated PBIX release.
 
 ## Method and scope
 
@@ -83,3 +87,4 @@ GitHub Actions rebuilds the analysis from the frozen snapshot, runs the nine int
 Portfolio project by **Jasmine Switzer**, developed with AI assistance. It is independent of coursework; no assignment instructions or solutions are published. The walkthrough supports understanding, review and further development of the implementation.
 
 Code is provided under the MIT License. Data is adapted from Statistics Canada and remains subject to the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence). This project is not endorsed by Statistics Canada. Original data may be revised after this snapshot.
+
