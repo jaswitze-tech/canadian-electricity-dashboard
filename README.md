@@ -2,9 +2,11 @@
 
 **Python · SQL / SQLite · Power BI · Data quality · Energy analytics**
 
+[![Analysis checks](https://github.com/jaswitze-tech/canadian-electricity-dashboard/actions/workflows/analysis.yml/badge.svg)](https://github.com/jaswitze-tech/canadian-electricity-dashboard/actions/workflows/analysis.yml)
+
 An original portfolio project exploring how electricity generation and its fuel mix differ across Canadian regions. It turns a public Statistics Canada extract into validated reporting tables, an interactive web dashboard, and an editable Power BI project.
 
-[Open the interactive dashboard](https://jaswitze-tech.github.io/canadian-electricity-dashboard/) · [Power BI setup](docs/POWER_BI.md) · [Walk through the project](docs/LEARNING_GUIDE.md)
+[Open the interactive dashboard](https://jaswitze-tech.github.io/canadian-electricity-dashboard/) · [Read the case study](docs/CASE_STUDY.md) · [Power BI setup](docs/POWER_BI.md) · [Walk through the project](docs/LEARNING_GUIDE.md)
 
 ## Questions
 
@@ -38,6 +40,10 @@ python -m unittest discover -s tests -v
 Open `docs/index.html` in a browser. It works offline, with geography/date filters, matched-period KPIs, fuel-mix charts, a comparison table, and CSV export.
 
 The pipeline reads the bundled compressed source snapshot, validates the grain and units, loads SQLite, runs the SQL views in `sql/analysis.sql`, and exports CSVs plus the standalone dashboard. Generated SQLite databases and the full downloaded table are excluded from version control.
+
+## Automated checks
+
+GitHub Actions rebuilds the analysis from the frozen snapshot, runs the nine integrity tests and checks that generated reporting files match the committed versions. The workflow covers Python 3.10 and 3.13 and uses read-only repository permissions. The status badge above links to the actual runs.
 
 ## Power BI deliverable
 
