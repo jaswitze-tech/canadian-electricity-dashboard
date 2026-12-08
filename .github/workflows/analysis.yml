@@ -1,0 +1,44 @@
+name: Analysis checks
+
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'sql/**'
+      - 'tests/**'
+      - 'data/**'
+      - 'docs/index.html'
+      - '.github/workflows/analysis.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'sql/**'
+      - 'tests/**'
+      - 'data/**'
+      - 'docs/index.html'
+      - '.github/workflows/analysis.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Rebuild from the frozen public-data snapshot
+        run: python src/pipeline.py
+      - name: Run source-validation and SQL integrity tests
+        run: python -m unittest discover -s tests -v
+      - name: Confirm committed reporting outputs are reproducible
+        run: git diff --exit-code -- data/processed docs/index.html
