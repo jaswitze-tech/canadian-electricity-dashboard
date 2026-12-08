@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/
+data/source/generation_snapshot.csv
+data/processed/electricity.sqlite
+data/processed/observations.csv
+docs/data.json
+tools/schema_cache/
+tools/schemas/
+**/.pbi/
+*.pbix

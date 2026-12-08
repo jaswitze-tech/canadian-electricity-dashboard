@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sharechange",
+  "position": {
+    "x": 800,
+    "y": 625,
+    "z": 1425,
+    "width": 450,
+    "height": 240,
+    "tabOrder": 1425
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly"
+                    }
+                  },
+                  "Property": "Share Change pp"
+                }
+              },
+              "queryRef": "Monthly.Share Change pp",
+              "nativeQueryRef": "Share Change pp"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Wind + solar share change · percentage points'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

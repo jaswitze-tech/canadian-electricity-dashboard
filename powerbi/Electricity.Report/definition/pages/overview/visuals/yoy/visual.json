@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "yoy",
+  "position": {
+    "x": 840,
+    "y": 115,
+    "z": 955,
+    "width": 410,
+    "height": 130,
+    "tabOrder": 955
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly"
+                    }
+                  },
+                  "Property": "Generation YoY"
+                }
+              },
+              "queryRef": "Monthly.Generation YoY",
+              "nativeQueryRef": "Generation YoY"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Generation vs matched prior year'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

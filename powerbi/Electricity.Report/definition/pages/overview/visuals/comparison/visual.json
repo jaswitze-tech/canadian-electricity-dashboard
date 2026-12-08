@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "comparison",
+  "position": {
+    "x": 20,
+    "y": 625,
+    "z": 645,
+    "width": 760,
+    "height": 240,
+    "tabOrder": 645
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Province"
+                    }
+                  },
+                  "Property": "Province"
+                }
+              },
+              "queryRef": "Province.Province",
+              "nativeQueryRef": "Province"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly"
+                    }
+                  },
+                  "Property": "Generation TWh"
+                }
+              },
+              "queryRef": "Monthly.Generation TWh",
+              "nativeQueryRef": "Generation TWh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly"
+                    }
+                  },
+                  "Property": "Wind Solar Share"
+                }
+              },
+              "queryRef": "Monthly.Wind Solar Share",
+              "nativeQueryRef": "Wind Solar Share"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Geographic comparison · do not sum Canada and provinces'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

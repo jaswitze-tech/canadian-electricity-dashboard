@@ -1,0 +1,10 @@
+{
+  "source": "Statistics Canada, Table 25-10-0015-01",
+  "url": "https://doi.org/10.25318/2510001501-eng",
+  "release_date": "2026-11-30",
+  "retrieved_utc": "2026-12-08",
+  "coverage": "2016-01 to 2026-09",
+  "snapshot_sha256": "cdaa35bf629a8adce75d7211163adf4451594795111ddae040011abafb0761fe",
+  "license": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "adaptation": "Filtered geographies, dates, producer class and non-overlapping generation categories; original selected source fields retained. Not endorsed by Statistics Canada."
+}

@@ -1,0 +1,324 @@
+{
+  "name": "CanadianElectricity",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-CA",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "expressions": [
+      {
+        "name": "SourceFolder",
+        "kind": "m",
+        "expression": "\"C:/CHANGE_ME/canadian-electricity-dashboard/data/processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Monthly",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "province",
+            "dataType": "string",
+            "sourceColumn": "province",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_mwh",
+            "dataType": "double",
+            "sourceColumn": "total_mwh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "wind_mwh",
+            "dataType": "double",
+            "sourceColumn": "wind_mwh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "solar_mwh",
+            "dataType": "double",
+            "sourceColumn": "solar_mwh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "hydro_mwh",
+            "dataType": "double",
+            "sourceColumn": "hydro_mwh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "combustible_mwh",
+            "dataType": "double",
+            "sourceColumn": "combustible_mwh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "month_number",
+            "dataType": "int64",
+            "sourceColumn": "month_number",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "wind_solar_share_pct",
+            "dataType": "double",
+            "sourceColumn": "wind_solar_share_pct",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "combustible_share_pct",
+            "dataType": "double",
+            "sourceColumn": "combustible_share_pct",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "prior_year_mwh",
+            "dataType": "double",
+            "sourceColumn": "prior_year_mwh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "generation_yoy_pct",
+            "dataType": "double",
+            "sourceColumn": "generation_yoy_pct",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(SourceFolder & \"/monthly_metrics.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"month\", type date}, {\"province\", type text}, {\"total_mwh\", type number}, {\"wind_mwh\", type number}, {\"solar_mwh\", type number}, {\"hydro_mwh\", type number}, {\"combustible_mwh\", type number}, {\"year\", Int64.Type}, {\"month_number\", Int64.Type}, {\"wind_solar_share_pct\", type number}, {\"combustible_share_pct\", type number}, {\"prior_year_mwh\", type number}, {\"generation_yoy_pct\", type number}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Generation MWh",
+            "expression": "VAR Geo = SELECTEDVALUE(Province[Province], \"Alberta\") RETURN CALCULATE(SUM(Monthly[total_mwh]), REMOVEFILTERS(Province), TREATAS({Geo}, Monthly[province]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Generation TWh",
+            "expression": "DIVIDE([Generation MWh], 1000000)",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Wind Solar MWh",
+            "expression": "VAR Geo = SELECTEDVALUE(Province[Province], \"Alberta\") RETURN CALCULATE(SUM(Monthly[wind_mwh]) + SUM(Monthly[solar_mwh]), REMOVEFILTERS(Province), TREATAS({Geo}, Monthly[province]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Wind Solar Share",
+            "expression": "DIVIDE([Wind Solar MWh], [Generation MWh])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Month Count",
+            "expression": "VAR Geo = SELECTEDVALUE(Province[Province], \"Alberta\") RETURN CALCULATE(COUNTROWS(Monthly), REMOVEFILTERS(Province), TREATAS({Geo}, Monthly[province]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Prior Generation MWh",
+            "expression": "VAR PriorMonths = CALCULATE([Month Count], DATEADD('Date'[Date], -1, YEAR)) VAR PriorValue = CALCULATE([Generation MWh], DATEADD('Date'[Date], -1, YEAR)) RETURN IF([Month Count] > 0 && PriorMonths = [Month Count], PriorValue)",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Generation YoY",
+            "expression": "IF(NOT ISBLANK([Prior Generation MWh]), DIVIDE([Generation MWh] - [Prior Generation MWh], [Prior Generation MWh]))",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Prior Share",
+            "expression": "IF(NOT ISBLANK([Prior Generation MWh]), CALCULATE([Wind Solar Share], DATEADD('Date'[Date], -1, YEAR)))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Share Change pp",
+            "expression": "IF(NOT ISBLANK([Prior Share]), 100 * ([Wind Solar Share] - [Prior Share]))",
+            "formatString": "+0.0;-0.0;0.0"
+          },
+          {
+            "name": "Fuel Generation GWh",
+            "expression": "VAR Geo = SELECTEDVALUE(Province[Province], \"Alberta\") RETURN CALCULATE(DIVIDE(SUM(FuelGeneration[generation_mwh]),1000), REMOVEFILTERS(Province), TREATAS({Geo}, FuelGeneration[province]))",
+            "formatString": "#,0.0"
+          }
+        ]
+      },
+      {
+        "name": "FuelGeneration",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "province",
+            "dataType": "string",
+            "sourceColumn": "province",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fuel",
+            "dataType": "string",
+            "sourceColumn": "fuel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "generation_mwh",
+            "dataType": "double",
+            "sourceColumn": "generation_mwh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vector",
+            "dataType": "string",
+            "sourceColumn": "vector",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FuelGeneration",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(SourceFolder & \"/generation_by_fuel.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"month\", type date}, {\"province\", type text}, {\"fuel\", type text}, {\"generation_mwh\", type number}, {\"status\", type text}, {\"vector\", type text}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Date",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "[Date]",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "type": "calculated",
+            "expression": "YEAR('Date'[Date])",
+            "formatString": "0"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "type": "calculated",
+            "expression": "FORMAT('Date'[Date], \"yyyy-MM\")"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "CALENDAR(DATE(2015,1,1), DATE(2026,12,31))"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Province",
+        "columns": [
+          {
+            "name": "Province",
+            "dataType": "string",
+            "sourceColumn": "[Province]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Province",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Province\", STRING, {{\"Canada\"},{\"Alberta\"},{\"Saskatchewan\"},{\"British Columbia\"},{\"Ontario\"}})"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Monthly_Date",
+        "fromTable": "Monthly",
+        "fromColumn": "month",
+        "toTable": "Date",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Monthly_Province",
+        "fromTable": "Monthly",
+        "fromColumn": "province",
+        "toTable": "Province",
+        "toColumn": "Province",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "FuelGeneration_Date",
+        "fromTable": "FuelGeneration",
+        "fromColumn": "month",
+        "toTable": "Date",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "FuelGeneration_Province",
+        "fromTable": "FuelGeneration",
+        "fromColumn": "province",
+        "toTable": "Province",
+        "toColumn": "Province",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

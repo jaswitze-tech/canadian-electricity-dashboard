@@ -1,0 +1,29 @@
+Generation MWh =
+VAR Geo = SELECTEDVALUE(Province[Province], "Alberta") RETURN CALCULATE(SUM(Monthly[total_mwh]), REMOVEFILTERS(Province), TREATAS({Geo}, Monthly[province]))
+
+Generation TWh =
+DIVIDE([Generation MWh], 1000000)
+
+Wind Solar MWh =
+VAR Geo = SELECTEDVALUE(Province[Province], "Alberta") RETURN CALCULATE(SUM(Monthly[wind_mwh]) + SUM(Monthly[solar_mwh]), REMOVEFILTERS(Province), TREATAS({Geo}, Monthly[province]))
+
+Wind Solar Share =
+DIVIDE([Wind Solar MWh], [Generation MWh])
+
+Month Count =
+VAR Geo = SELECTEDVALUE(Province[Province], "Alberta") RETURN CALCULATE(COUNTROWS(Monthly), REMOVEFILTERS(Province), TREATAS({Geo}, Monthly[province]))
+
+Prior Generation MWh =
+VAR PriorMonths = CALCULATE([Month Count], DATEADD('Date'[Date], -1, YEAR)) VAR PriorValue = CALCULATE([Generation MWh], DATEADD('Date'[Date], -1, YEAR)) RETURN IF([Month Count] > 0 && PriorMonths = [Month Count], PriorValue)
+
+Generation YoY =
+IF(NOT ISBLANK([Prior Generation MWh]), DIVIDE([Generation MWh] - [Prior Generation MWh], [Prior Generation MWh]))
+
+Prior Share =
+IF(NOT ISBLANK([Prior Generation MWh]), CALCULATE([Wind Solar Share], DATEADD('Date'[Date], -1, YEAR)))
+
+Share Change pp =
+IF(NOT ISBLANK([Prior Share]), 100 * ([Wind Solar Share] - [Prior Share]))
+
+Fuel Generation GWh =
+VAR Geo = SELECTEDVALUE(Province[Province], "Alberta") RETURN CALCULATE(DIVIDE(SUM(FuelGeneration[generation_mwh]),1000), REMOVEFILTERS(Province), TREATAS({Geo}, FuelGeneration[province]))

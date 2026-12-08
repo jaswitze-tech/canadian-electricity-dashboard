@@ -1,0 +1,18 @@
+{
+  "table": "25-10-0015-01",
+  "first_month": "2016-01-01",
+  "last_month": "2026-09-01",
+  "geographies": [
+    "Canada",
+    "Alberta",
+    "Saskatchewan",
+    "British Columbia",
+    "Ontario"
+  ],
+  "observations": 4386,
+  "monthly_rows": 645,
+  "missing_values": 0,
+  "flagged_province_months": 4,
+  "max_reconciliation_residual_mwh": 2389.0,
+  "snapshot_sha256": "cdaa35bf629a8adce75d7211163adf4451594795111ddae040011abafb0761fe"
+}

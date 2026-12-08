@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "share",
+  "position": {
+    "x": 430,
+    "y": 115,
+    "z": 545,
+    "width": 390,
+    "height": 130,
+    "tabOrder": 545
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly"
+                    }
+                  },
+                  "Property": "Wind Solar Share"
+                }
+              },
+              "queryRef": "Monthly.Wind Solar Share",
+              "nativeQueryRef": "Wind Solar Share"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Wind + solar share'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

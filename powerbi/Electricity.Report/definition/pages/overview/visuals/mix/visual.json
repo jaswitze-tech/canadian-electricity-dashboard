@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "mix",
+  "position": {
+    "x": 800,
+    "y": 270,
+    "z": 1070,
+    "width": 450,
+    "height": 330,
+    "tabOrder": 1070
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FuelGeneration"
+                    }
+                  },
+                  "Property": "fuel"
+                }
+              },
+              "queryRef": "FuelGeneration.fuel",
+              "nativeQueryRef": "fuel"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly"
+                    }
+                  },
+                  "Property": "Fuel Generation GWh"
+                }
+              },
+              "queryRef": "Monthly.Fuel Generation GWh",
+              "nativeQueryRef": "Fuel Generation GWh"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Generation by type · GWh'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
