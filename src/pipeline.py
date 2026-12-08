@@ -33,7 +33,7 @@ def write_csv(path, rows, columns=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     opener = gzip.open if path.suffix == '.gz' else open
     with opener(path, 'wt' if path.suffix == '.gz' else 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=columns)
+        w = csv.DictWriter(f, fieldnames=columns, lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
 
